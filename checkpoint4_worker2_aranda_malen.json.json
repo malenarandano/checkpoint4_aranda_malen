@@ -1,0 +1,177 @@
+{
+  "name": "Pre-Entrega N°4 - Worker 2 (Derivación y Respuesta)",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "sessionId"
+            },
+            {
+              "name": "consulta"
+            },
+            {
+              "name": "motivo"
+            },
+            {
+              "name": "contextoMemoria"
+            }
+          ]
+        }
+      },
+      "id": "491fcfcc-fdea-404b-b98b-372f403ce667",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "w2-ok-status",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "w2-ok-worker",
+              "name": "worker",
+              "value": "worker2_derivacion_respuesta",
+              "type": "string"
+            },
+            {
+              "id": "w2-ok-cat",
+              "name": "categoria",
+              "value": "={{ $json.categoria || 'DERIVACION_TURNO_URGENCIA' }}",
+              "type": "string"
+            },
+            {
+              "id": "w2-ok-resp",
+              "name": "respuestaPaciente",
+              "value": "Voy a transferir esta conversación a recepción para que te asista.",
+              "type": "string"
+            },
+            {
+              "id": "w2-ok-errcode",
+              "name": "errorCodigo",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "w2-ok-estado",
+              "name": "estadoCaso",
+              "value": "PENDIENTE_RECEPCION",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1c14be33-c8ef-427f-b7b5-ba82f2484f00",
+      "name": "Contrato Salida Éxito Worker 2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "w2-err-status",
+              "name": "status",
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "id": "w2-err-worker",
+              "name": "worker",
+              "value": "worker2_derivacion_respuesta",
+              "type": "string"
+            },
+            {
+              "id": "w2-err-cat",
+              "name": "categoria",
+              "value": "={{ $('Execute Workflow Trigger').item.json.categoria || 'DERIVACION_TURNO_URGENCIA' }}",
+              "type": "string"
+            },
+            {
+              "id": "w2-err-resp",
+              "name": "respuestaPaciente",
+              "value": "No puedo responder esto rápidamente, te derivaré con recepción.",
+              "type": "string"
+            },
+            {
+              "id": "w2-err-code",
+              "name": "errorCodigo",
+              "value": "ERROR_WORKER_2",
+              "type": "string"
+            },
+            {
+              "id": "w2-err-estado",
+              "name": "estadoCaso",
+              "value": "FALLO_CONTINGENCIA",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ef985470-3165-4737-af3b-b8655cef8a5a",
+      "name": "Contrato Contingencia Error Worker 2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        208
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Contrato Salida Éxito Worker 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrato Salida Éxito Worker 2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Contrato Contingencia Error Worker 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "instanceId": "64a4c058888ab08b6b8347f25252ada77a1228ef044209e570d581f39f353be8"
+  },
+  "nodeGroups": [],
+  "id": "ZeCfIFuHCkQVPv88",
+  "tags": []
+}
